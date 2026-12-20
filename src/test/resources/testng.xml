@@ -1,0 +1,23 @@
+<suite name="Rewrite AI Web" verbose="1" parallel="false">
+
+  <listeners>
+    <listener class-name="com.rewriteai.report.TestListener"/>
+  </listeners>
+
+  <!-- No browser needed for these: they talk to the same endpoint the page uses -->
+  <test name="API checks">
+    <classes>
+      <class name="com.rewriteai.tests.RewriteApiTest"/>
+    </classes>
+  </test>
+
+  <!-- Each test opens a fresh browser and closes it afterwards -->
+  <test name="Browser checks">
+    <classes>
+      <class name="com.rewriteai.tests.PasscodeGateTest"/>
+      <class name="com.rewriteai.tests.RewritePageTest"/>
+      <class name="com.rewriteai.tests.ResultPanelTest"/>
+    </classes>
+  </test>
+
+</suite>
